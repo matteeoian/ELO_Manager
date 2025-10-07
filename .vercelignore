@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables (will be set in Vercel dashboard)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build artifacts (will be generated during build)
+.next/
+out/
+build/
+dist/

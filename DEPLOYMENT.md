@@ -1,8 +1,17 @@
 # Deployment Instructions for Vercel
 
-## Environment Variables
+## 🚀 Automatic Deployment Setup
 
-Set the following environment variables in your Vercel project settings:
+### 1. Connect GitHub Repository to Vercel
+
+1. Go to [vercel.com](https://vercel.com) and sign in
+2. Click "New Project"
+3. Import your GitHub repository: `https://github.com/torneottino/ELO_Manager`
+4. Vercel will automatically detect Next.js framework
+
+### 2. Configure Environment Variables
+
+In your Vercel project dashboard, go to **Settings > Environment Variables** and add:
 
 ```
 DATABASE_URL=postgresql://neondb_owner:npg_QaHw1W3GbcON@ep-crimson-recipe-aglh7bqf-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require
@@ -17,19 +26,51 @@ POSTGRES_URL_NO_SSL=postgresql://neondb_owner:npg_QaHw1W3GbcON@ep-crimson-recipe
 POSTGRES_PRISMA_URL=postgresql://neondb_owner:npg_QaHw1W3GbcON@ep-crimson-recipe-aglh7bqf-pooler.c-2.eu-central-1.aws.neon.tech/neondb?connect_timeout=15&sslmode=require
 ```
 
-## Deployment Steps
+**Important**: Set these for **Production**, **Preview**, and **Development** environments.
 
-1. Connect your GitHub repository to Vercel
-2. Set the environment variables in Vercel dashboard
-3. Deploy the application
+### 3. Enable Automatic Deployments
 
-## Local Development
+1. In Vercel dashboard, go to **Settings > Git**
+2. Ensure "Auto-deploy" is enabled
+3. Set branch to deploy: `main`
+4. Save settings
+
+### 4. Deploy
+
+1. Click "Deploy" in Vercel dashboard
+2. Vercel will automatically build and deploy your application
+3. Your app will be available at `https://your-project-name.vercel.app`
+
+## 🔧 Troubleshooting
+
+### If Auto-Deploy Doesn't Work:
+
+1. **Check GitHub Integration**:
+   - Go to Vercel Settings > Git
+   - Reconnect GitHub repository if needed
+   - Ensure proper permissions
+
+2. **Verify Branch Settings**:
+   - Make sure main branch is set for auto-deploy
+   - Check if branch protection rules are blocking
+
+3. **Check Build Logs**:
+   - Go to Vercel dashboard > Deployments
+   - Click on failed deployment to see logs
+   - Common issues: missing environment variables, build errors
+
+4. **Manual Trigger**:
+   - Go to Vercel dashboard
+   - Click "Redeploy" on latest deployment
+   - Or push a new commit to trigger deployment
+
+## 📊 Local Development
 
 1. Install dependencies: `npm install`
 2. Create a `.env.local` file with the environment variables above
 3. Run the development server: `npm run dev`
 
-## Database
+## 🗄️ Database
 
 The application uses PostgreSQL with the following tables:
 - `players` - Player information and ELO ratings
@@ -38,3 +79,7 @@ The application uses PostgreSQL with the following tables:
 - `elo_history` - ELO rating changes over time
 
 Tables are automatically created on first API call.
+
+## 🔄 Continuous Deployment
+
+Once configured, every push to the `main` branch will automatically trigger a new deployment on Vercel.
