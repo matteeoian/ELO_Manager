@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'standalone',
   serverExternalPackages: ['@vercel/postgres', '@neondatabase/serverless'],
   async rewrites() {
     return [
