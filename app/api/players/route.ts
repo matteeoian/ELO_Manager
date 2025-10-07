@@ -1,7 +1,7 @@
 
 import { neon } from '@neondatabase/serverless';
 import { NextResponse } from 'next/server';
-import { Player } from '../lib/types';
+// import { Player } from '../lib/types';
 
 export const dynamic = 'force-dynamic';
 

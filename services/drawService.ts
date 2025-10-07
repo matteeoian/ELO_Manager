@@ -24,8 +24,8 @@ export function generatePairs(
         throw new Error("Cannot generate more pairs than half the number of participants.");
     }
 
-    let pairs: [Player, Player][] = [];
-    let playersToPair = [...participants];
+    const pairs: [Player, Player][] = [];
+    const playersToPair = [...participants];
 
     switch (mode) {
         case 'Normal': {

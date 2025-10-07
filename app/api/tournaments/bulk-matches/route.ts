@@ -2,11 +2,11 @@
 import { neon } from '@neondatabase/serverless';
 import { NextResponse } from 'next/server';
 import { calculateEloChange } from '../../lib/elo';
-import { Match, Tournament } from '../../lib/types';
+import { Match } from '../../lib/types';
 
 export const dynamic = 'force-dynamic';
 
-async function updatePlayerElos(sql: any, eventId: string, playerIds: string[], eloChange: number, date: string, type: 'match' | 'tournament') {
+async function updatePlayerElos(sql: ReturnType<typeof neon>, eventId: string, playerIds: string[], eloChange: number, date: string, type: 'match' | 'tournament') {
     for (const playerId of playerIds) {
         // Fetch the most up-to-date ELO
         const playerResult = await sql`SELECT current_elo FROM players WHERE id = ${playerId}`;
