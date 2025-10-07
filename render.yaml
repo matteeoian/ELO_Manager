@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: elo-manager
+    env: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        value: postgresql://neondb_owner:npg_QaHw1W3GbcON@ep-crimson-recipe-aglh7bqf-pooler.c-2.eu-central-1.aws.neon.tech/neondb?sslmode=require
+      - key: NODE_ENV
+        value: production
