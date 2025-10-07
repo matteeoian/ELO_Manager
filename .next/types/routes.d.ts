@@ -3,7 +3,7 @@
 
 type AppRoutes = "/" | "/draw" | "/matches" | "/players" | "/ranking" | "/tournaments"
 type AppRouteHandlerRoutes = "/api/data" | "/api/matches" | "/api/players" | "/api/tournaments" | "/api/tournaments/bulk-matches"
-type PageRoutes = "/DrawPage" | "/MatchesPage" | "/PlayersPage" | "/RankingPage" | "/TournamentsPage"
+type PageRoutes = never
 type LayoutRoutes = "/"
 type RedirectRoutes = never
 type RewriteRoutes = "/api/[[...path]]"
@@ -19,15 +19,10 @@ interface ParamMap {
   "/api/tournaments": {}
   "/api/tournaments/bulk-matches": {}
   "/draw": {}
-  "/DrawPage": {}
   "/matches": {}
-  "/MatchesPage": {}
   "/players": {}
-  "/PlayersPage": {}
   "/ranking": {}
-  "/RankingPage": {}
   "/tournaments": {}
-  "/TournamentsPage": {}
 }
 
 
