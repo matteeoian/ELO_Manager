@@ -1,5 +1,5 @@
 
-import { sql } from '@vercel/postgres';
+import { neon } from '@neondatabase/serverless';
 import { NextResponse } from 'next/server';
 import { Player, Match, Tournament, EloHistoryEntry } from '../lib/types';
 
@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 
 // Helper function to create tables if they don't exist.
 async function ensureTablesExist() {
+    const sql = neon(process.env.DATABASE_URL!);
     await sql`
         CREATE TABLE IF NOT EXISTS players (
             id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -55,6 +56,7 @@ async function ensureTablesExist() {
 
 export async function GET(request: Request) {
     try {
+        const sql = neon(process.env.DATABASE_URL!);
         await ensureTablesExist();
 
         const [playersResult, matchesResult, tournamentsResult, eloHistoryResult] = await Promise.all([
