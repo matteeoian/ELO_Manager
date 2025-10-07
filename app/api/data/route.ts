@@ -66,7 +66,7 @@ export async function GET(request: Request) {
             sql`SELECT event_id, player_id, elo_before, elo_after, delta, date, type FROM elo_history;`
         ]);
 
-        const players: Player[] = playersResult.rows.map(p => ({
+        const players: Player[] = playersResult.map(p => ({
             id: p.id,
             name: p.name,
             surname: p.surname,
@@ -75,7 +75,7 @@ export async function GET(request: Request) {
             currentElo: p.current_elo,
         }));
 
-        const tournaments: Tournament[] = tournamentsResult.rows.map(t => ({
+        const tournaments: Tournament[] = tournamentsResult.map(t => ({
             id: t.id,
             name: t.name,
             type: t.type,
@@ -84,7 +84,7 @@ export async function GET(request: Request) {
             matchIds: [] // This can be populated if needed by another query
         }));
 
-        const matches: Match[] = matchesResult.rows.map(m => ({
+        const matches: Match[] = matchesResult.map(m => ({
             id: m.id,
             date: m.date,
             team1: [m.team1_p1_id, m.team1_p2_id],
@@ -94,7 +94,7 @@ export async function GET(request: Request) {
             tournamentId: m.tournament_id,
         }));
         
-        const eloHistory: EloHistoryEntry[] = eloHistoryResult.rows.map(h => ({
+        const eloHistory: EloHistoryEntry[] = eloHistoryResult.map(h => ({
             eventId: h.event_id,
             playerId: h.player_id,
             eloBefore: h.elo_before,
